@@ -1,0 +1,15 @@
+/*
+  # Enforce Strict HTTPS with 2-year HSTS, Subdomains, and Preload
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  # Prevent MIME type sniffing
+  X-Content-Type-Options: nosniff
+  # Prevent clickjacking
+  X-Frame-Options: SAMEORIGIN
+  # Control referrer leakage
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Restrict sensitive browser APIs
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  # Prevent AI scraping and model training on academy content
+  X-Robots-Tag: noai, noimageai
+  # Content Security Policy with automatic HTTPS upgrade
+  Content-Security-Policy: upgrade-insecure-requests; default-src 'self' https: data:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self'; frame-src 'self' https://docs.google.com; form-action 'self' https://docs.google.com; connect-src 'self' https://docs.google.com; img-src 'self' data: https:; base-uri 'self';
